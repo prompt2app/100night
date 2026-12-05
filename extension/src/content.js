@@ -1,0 +1,222 @@
+// 每个标签页自己判断该不该变暗：设置变了、系统深浅色变了、到了切换时间，都立刻生效，不用刷新。
+(function () {
+  if (window.__duskLoaded) return;
+  window.__duskLoaded = true;
+
+  const isTop = window === window.top;
+  const host = topHost();
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  const NATIVE_TTL = 7 * 86400e3;
+
+  let settings = DUSK.withDefaults({});
+  let nativeMap = {};
+  let ready = false;
+  let appliedKey = null;
+  let status = { active: false, reason: 'init', engine: null };
+  let detecting = false;
+  let detectedThisPage = null; // 'dark' | 'light'
+  let timer = null;
+  let filterStyle = null;
+  let flashStyle = null;
+  let lastSamples = null;
+
+  function topHost() {
+    try { return window.top.location.hostname || location.hostname || 'local-file'; } catch (_) {}
+    const anc = location.ancestorOrigins;
+    if (anc && anc.length) { try { return new URL(anc[anc.length - 1]).hostname; } catch (_) {} }
+    return location.hostname || 'local-file';
+  }
+
+  // Dark Reader 会往页面插内联 <script> 装代理，MV3 下会被 CSP 拦截并报错；
+  // 代理已由 lib/darkreader-proxy.js 在页面主环境装好，这里直接跳过它的插入。
+  const origInsertBefore = Node.prototype.insertBefore;
+  Node.prototype.insertBefore = function (node, ref) {
+    if (node && node.tagName === 'SCRIPT' && node.classList.contains('darkreader--proxy')) return node;
+    return origInsertBefore.call(this, node, ref);
+  };
+
+  // ---- Dark Reader 跨域抓取走后台 ----
+  const bgFetch = (url) => /^(data|blob):/.test(url) || url.startsWith(location.origin + '/') ? fetch(url) : new Promise((resolve, reject) => {
+    chrome.runtime.sendMessage({ type: 'dusk-fetch', url }, (r) => {
+      if (chrome.runtime.lastError || !r || r.error) return reject(new Error((r && r.error) || 'fetch failed'));
+      if (r.text != null) return resolve(new Response(r.text, { headers: { 'content-type': r.type } }));
+      const bin = atob(r.b64), arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      resolve(new Response(new Blob([arr], { type: r.type }), { headers: { 'content-type': r.type } }));
+    });
+  });
+  DarkReader.setFetchMethod(bgFetch);
+
+  // ---- 样式注入工具 ----
+  function addStyle(css, id) {
+    const el = document.createElement('style');
+    el.id = id;
+    el.textContent = css;
+    (document.head || document.documentElement).appendChild(el);
+    return el;
+  }
+
+  function showAntiFlash() {
+    if (flashStyle) return;
+    const p = DUSK.themeFor(settings, host);
+    flashStyle = addStyle(`html,body{background-color:${p.darkSchemeBackgroundColor}!important}`, 'dusk-antiflash');
+  }
+  function hideAntiFlash() { if (flashStyle) { flashStyle.remove(); flashStyle = null; } }
+
+  // ---- 网站自带深色检测：只在没处理过的原始页面上量 ----
+  function lum(rgb) {
+    const m = rgb && rgb.match(/[\d.]+/g);
+    if (!m) return null;
+    const [r, g, b, a = 1] = m.map(Number);
+    if (a < 0.5) return null;
+    const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function bgLumAt(el) {
+    for (; el && el.nodeType === 1; el = el.parentElement) {
+      const l = lum(getComputedStyle(el).backgroundColor);
+      if (l != null) return l;
+    }
+    return null;
+  }
+  function measureNative() {
+    // 全透明 = 浏览器默认白底
+    const bodyL = bgLumAt(document.body) ?? bgLumAt(document.documentElement) ?? 1;
+    const samples = [bodyL];
+    const w = innerWidth, h = innerHeight;
+    if (w > 0 && h > 0) {
+      for (const [x, y] of [[0.5, 0.5], [0.5, 0.2], [0.25, 0.6], [0.75, 0.6], [0.5, 0.85]]) {
+        const el = document.elementFromPoint(w * x, h * y);
+        const l = el && el !== document.documentElement ? bgLumAt(el) : null;
+        samples.push(l == null ? bodyL : l);
+      }
+    }
+    lastSamples = samples.map((v) => +v.toFixed(3));
+    const darkCount = samples.filter((l) => l < 0.12).length;
+    return darkCount >= Math.ceil(samples.length / 2) ? 'dark' : 'light';
+  }
+
+  function nativeKey() { return host + '|' + (media.matches ? 'd' : 'l'); }
+
+  function knownNative() {
+    if (detectedThisPage) return detectedThisPage;
+    const n = nativeMap[nativeKey()];
+    if (n && Date.now() - n.t < NATIVE_TTL) return n.v;
+    return null;
+  }
+
+  function startDetect() {
+    if (detecting) return;
+    detecting = true;
+    showAntiFlash();
+    const run = () => {
+      hideAntiFlash(); // 同步移除后立即测量，中间不会重绘
+      detectedThisPage = measureNative();
+      detecting = false;
+      if (isTop) {
+        nativeMap[nativeKey()] = { v: detectedThisPage, t: Date.now() };
+        chrome.storage.local.set({ duskNative: nativeMap });
+      }
+      evaluate();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(run), { once: true });
+    else requestAnimationFrame(run);
+  }
+
+  // ---- 两种变暗方式 ----
+  function enableFilter() {
+    DarkReader.disable();
+    DuskIcons.stop();
+    if (filterStyle) return;
+    filterStyle = addStyle(
+      'html{filter:invert(.92) hue-rotate(180deg)!important;background:#fff!important}' +
+      'img,video,picture,canvas,iframe,embed,object,svg image,[style*="background-image"]{filter:invert(1) hue-rotate(180deg)!important}',
+      'dusk-filter');
+  }
+  function disableAll() {
+    DarkReader.disable();
+    DuskIcons.stop();
+    if (filterStyle) { filterStyle.remove(); filterStyle = null; }
+  }
+  function enableDynamic() {
+    if (filterStyle) { filterStyle.remove(); filterStyle = null; }
+    const fixes = {
+      invert: [], ignoreInlineStyle: [], ignoreImageAnalysis: [],
+      css: (settings.dimImages
+        ? 'img:not([src$=".svg"]):not([data-dusk-icon]),video,picture img{filter:brightness(.82) contrast(1.04)}\n'
+        : '') + DuskIcons.CSS,
+    };
+    DarkReader.enable(DUSK.themeFor(settings, host), fixes);
+    DuskIcons.start((url) => bgFetch(url).then((r) => r.blob()));
+  }
+
+  function apply(engine, reason) {
+    const key = engine ? engine + JSON.stringify(DUSK.themeFor(settings, host)) + settings.dimImages : 'off';
+    status = { active: !!engine, reason, engine };
+    if (key === appliedKey) return;
+    appliedKey = key;
+    if (!engine) disableAll();
+    else if (engine === 'filter') enableFilter();
+    else enableDynamic();
+  }
+
+  function evaluate() {
+    if (!ready) return;
+    const site = DUSK.siteOf(settings, host);
+    const want = site.mode === 'on' || (site.mode === 'auto' && DUSK.ruleActive(settings, media.matches));
+    if (!want) { hideAntiFlash(); apply(null, site.mode === 'off' ? 'site-off' : 'rule'); scheduleTimer(); return; }
+
+    if (site.mode !== 'on' && settings.respectNative) {
+      const n = knownNative();
+      if (n === 'dark') { hideAntiFlash(); apply(null, 'native'); scheduleTimer(); return; }
+      if (n == null && appliedKey == null) {
+        if (isTop) { startDetect(); return; }
+      }
+    }
+    apply(site.engine === 'filter' ? 'filter' : 'dynamic', site.mode === 'on' ? 'site-on' : 'rule');
+    scheduleTimer();
+  }
+
+  // 按时间规则：精确定时 + 每分钟兜底（电脑睡眠唤醒后定时器可能失准）
+  function scheduleTimer() {
+    clearTimeout(timer);
+    if (settings.rule !== 'time') return;
+    const ms = Math.min(DUSK.msToNextBoundary(settings.from, settings.to, new Date()) + 500, 60e3);
+    timer = setTimeout(evaluate, ms);
+  }
+
+  // ---- 事件 ----
+  media.addEventListener('change', evaluate);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) evaluate(); });
+  window.addEventListener('focus', evaluate);
+  window.addEventListener('pageshow', evaluate);
+
+  chrome.storage.onChanged.addListener((ch, area) => {
+    if (area !== 'local') return;
+    if (ch.dusk) settings = DUSK.withDefaults(ch.dusk.newValue);
+    if (ch.duskNative) nativeMap = ch.duskNative.newValue || {};
+    if (ch.dusk) evaluate();
+  });
+
+  chrome.runtime.onMessage.addListener((msg, _s, sendResponse) => {
+    if (!isTop || !msg) return;
+    if (msg.type === 'dusk-status') {
+      sendResponse({ host, ...status, native: knownNative(), systemDark: media.matches, samples: lastSamples });
+    } else if (msg.type === 'dusk-redetect') {
+      // 先关掉效果再重新量一次
+      appliedKey = null; disableAll(); detectedThisPage = null;
+      delete nativeMap[nativeKey()];
+      chrome.storage.local.set({ duskNative: nativeMap });
+      requestAnimationFrame(() => { detectedThisPage = measureNative(); nativeMap[nativeKey()] = { v: detectedThisPage, t: Date.now() }; chrome.storage.local.set({ duskNative: nativeMap }); evaluate(); sendResponse({ native: detectedThisPage }); });
+      return true;
+    }
+  });
+
+  // ---- 启动：先用缓存的上次设置立刻判断，避免白闪 ----
+  chrome.storage.local.get(['dusk', 'duskNative'], (r) => {
+    settings = DUSK.withDefaults(r.dusk);
+    nativeMap = r.duskNative || {};
+    ready = true;
+    evaluate();
+  });
+})();

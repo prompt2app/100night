@@ -1,0 +1,70 @@
+<p align="center"><img src="extension/icons/128.png" width="88"></p>
+<h1 align="center">百夜 100night</h1>
+<p align="center">好看、好调的网页深色模式浏览器扩展（Chrome / Edge）</p>
+<p align="center">简体中文 · <a href="README.en.md">English</a></p>
+
+---
+
+用了很多年 Dark Reader，总觉得变暗后的网页「灰扑扑」、设置藏得深、定时切换时灵时不灵。百夜在 Dark Reader 成熟的变暗引擎之上，重新做了配色、切换逻辑和设置面板。
+
+<p align="center">
+  <img src="docs/popup.png" width="300">
+  <img src="docs/site-github.png" width="520">
+</p>
+
+## 特点
+
+- **更好看的深色**：炭灰 / 柔和 / 纯黑 / 暖灰四套配色，保留网站品牌色；照片稍微调暗、不反色
+- **深灰图标自动提亮**：很多网站用深灰色 SVG 小图片画工具栏图标，变暗后看不见。百夜会分析像素，把「透明底 + 深色单色」的小图标自动反色，彩色 Logo、头像不受影响
+- **识别网站自带深色**：网站本身是深色、或会跟随系统变深，就用网站自己的，不二次处理
+- **切换规则只有一处**：跟随系统 / 按时间 / 一直开 / 关闭。到点或系统切换时，已打开的网页**立即生效，不用刷新**；电脑睡眠唤醒后也会重新检查
+- **当前网站优先**：打开面板第一眼就是当前网站——跟随规则 / 始终深色 / 不变暗；显示不对劲一键换成简单反色；细调可以只作用于当前网站
+- **网页动态样式也能变暗**：按 MV3 规范在页面主环境安装样式监听，CSS-in-JS 网站同样有效
+
+## 安装
+
+还未上架商店，先用开发者模式安装：
+
+1. 下载本仓库（`Code → Download ZIP` 或 `git clone`）
+2. 打开 `chrome://extensions`（Edge 为 `edge://extensions`），打开右上角「开发者模式」
+3. 点「加载已解压的扩展程序」，选择仓库里的 `extension/` 文件夹
+
+更新：拉取最新代码后，在扩展页点百夜卡片上的刷新按钮 ↻。
+
+## 开发
+
+```bash
+npm install
+npm test                  # 无界面 Chromium 端到端测试，截图输出到 test/out/
+node test/e2e.mjs --timer # 额外真实等待一次定时切换（约 1 分钟）
+```
+
+升级 Dark Reader 引擎：
+
+```bash
+npm i darkreader@latest
+cp node_modules/darkreader/darkreader.js extension/lib/
+npm run build-proxy
+```
+
+目录结构：
+
+```
+extension/
+  manifest.json
+  lib/darkreader.js         Dark Reader 引擎（MIT）
+  lib/darkreader-proxy.js   由脚本生成，页面主环境的样式监听
+  src/content.js            每个标签页自己判断是否变暗、即时切换
+  src/icons.js              深灰单色小图标识别
+  src/shared.js             配色预设、切换规则
+  src/popup.*               设置面板
+test/e2e.mjs                端到端测试
+```
+
+## 致谢
+
+变暗引擎来自 [Dark Reader](https://github.com/darkreader/darkreader)（MIT），许可见 `extension/lib/darkreader.LICENSE`。
+
+## 许可
+
+MIT © prompt2app
