@@ -2,6 +2,7 @@
 <h1 align="center">百夜 100night</h1>
 <p align="center">好看、好调的网页深色模式浏览器扩展（Chrome / Edge）</p>
 <p align="center">简体中文 · <a href="README.en.md">English</a></p>
+<p align="center"><a href="https://github.com/prompt2app/100night/releases/latest">下载 Download</a> · <a href="https://prompt2app.dev/apps/100night/">介绍页</a></p>
 
 ---
 
@@ -11,6 +12,10 @@
   <img src="docs/popup.png" width="300">
   <img src="docs/site-github.png" width="520">
 </p>
+
+> ✨ 本项目通过 **[Prompt2App](https://prompt2app.dev)** 在线生成：一句话描述想要的软件，AI 自动写出完整工程并打包。想要类似的软件？[一句话生成一个 →](https://prompt2app.dev/create)
+> <br/>
+> Generated online with **[Prompt2App](https://prompt2app.dev)** — describe the app you want in one sentence and AI builds it.
 
 ## 特点
 
@@ -25,9 +30,11 @@
 
 还未上架商店，先用开发者模式安装：
 
-1. 下载本仓库（`Code → Download ZIP` 或 `git clone`）
+1. 到 [Releases](https://github.com/prompt2app/100night/releases/latest) 下载 `100night-x.y.z.zip`，解压到一个固定的文件夹（之后别删）
 2. 打开 `chrome://extensions`（Edge 为 `edge://extensions`），打开右上角「开发者模式」
-3. 点「加载已解压的扩展程序」，选择仓库里的 `extension/` 文件夹
+3. 点「加载已解压的扩展程序」，选择解压出来的文件夹
+
+也可以 `git clone` 本仓库，选择里面的 `extension/` 文件夹。
 
 更新：拉取最新代码后，在扩展页点百夜卡片上的刷新按钮 ↻。
 

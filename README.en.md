@@ -2,6 +2,7 @@
 <h1 align="center">100night</h1>
 <p align="center">A good-looking, easy-to-tune dark mode extension for Chrome / Edge</p>
 <p align="center"><a href="README.md">简体中文</a> · English</p>
+<p align="center"><a href="https://github.com/prompt2app/100night/releases/latest">Download</a> · <a href="https://prompt2app.dev/en/apps/100night/">Website</a></p>
 
 ---
 
@@ -11,6 +12,8 @@
   <img src="docs/popup.png" width="300">
   <img src="docs/site-github.png" width="520">
 </p>
+
+> Generated online with **[Prompt2App](https://prompt2app.dev)** — describe the app you want in one sentence and AI builds it.
 
 ## Features
 
@@ -25,9 +28,9 @@
 
 Not yet in the stores. Load it in developer mode:
 
-1. Download this repo (`Code → Download ZIP` or `git clone`)
+1. Download `100night-x.y.z.zip` from [Releases](https://github.com/prompt2app/100night/releases/latest) and unzip it to a permanent folder
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on Developer mode
-3. Click "Load unpacked" and choose the `extension/` folder
+3. Click "Load unpacked" and choose the unzipped folder
 
 ## Development
 
