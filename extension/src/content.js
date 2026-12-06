@@ -138,13 +138,24 @@
     DuskIcons.stop();
     if (filterStyle) { filterStyle.remove(); filterStyle = null; }
   }
+  // 个别网站的单独修正：只对这个网站生效，不影响别的网站
+  const SITE_FIXES = {
+    // 首页卡片标签用 color-mix(var(--b)) 写的浅色底，引擎认不出，会留下白底；账号页深色卡片里的兑换码输入框会和底色融在一起
+    'prompt2app.dev': '.k-tags span{background:color-mix(in srgb,var(--b) 22%,transparent)!important;color:color-mix(in srgb,var(--b) 60%,#fff)!important}\n' +
+      '.acct-wallet .acct-redeem .text-in{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important}\n',
+  };
+  function siteFix() {
+    for (const [h, css] of Object.entries(SITE_FIXES)) if (host === h || host.endsWith('.' + h)) return css;
+    return '';
+  }
+
   function enableDynamic() {
     if (filterStyle) { filterStyle.remove(); filterStyle = null; }
     const fixes = {
       invert: [], ignoreInlineStyle: [], ignoreImageAnalysis: [],
       css: (settings.dimImages
         ? 'img:not([src$=".svg"]):not([data-dusk-icon]),video,picture img{filter:brightness(.82) contrast(1.04)}\n'
-        : '') + DuskIcons.CSS,
+        : '') + DuskIcons.CSS + siteFix(),
     };
     DarkReader.enable(DUSK.themeFor(settings, host), fixes);
     DuskIcons.start((url) => bgFetch(url).then((r) => r.blob()));
