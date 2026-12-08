@@ -60,7 +60,8 @@ ok(!(await stored()).updateInfo && (await badge()) === '', '404 时静默：不�
 // 2. 有新版：小圆点 + 弹窗提示
 serve404 = false;
 reqs.length = 0;
-await sw.evaluate(() => chrome.storage.local.set({ updateCheckUrl: '' }));
+// 先换成另一个本地地址（返回 404）再换回来，触发重新检查；不能清空——清空会去读线上真实的 latest.json，把测试数据覆盖掉
+await sw.evaluate((u) => chrome.storage.local.set({ updateCheckUrl: u }), BASE + '/missing.json');
 await sw.evaluate((u) => chrome.storage.local.set({ updateCheckUrl: u }), BASE + '/latest.json');
 ok(await until(async () => (await stored()).updateInfo?.version === '9.10.0'), '取到并保存了新版本信息');
 ok(await until(async () => (await badge()) === ' '), '图标显示小圆点');
