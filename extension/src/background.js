@@ -1,9 +1,22 @@
-importScripts('shared.js');
+importScripts('shared.js', 'update.js');
+const UPD = DUSK_UPDATE;
 
 chrome.runtime.onInstalled.addListener(async () => {
   const { dusk } = await chrome.storage.local.get('dusk');
   if (!dusk) await chrome.storage.local.set({ dusk: DUSK.withDefaults({}) });
+  UPD.check();
 });
+
+// 新版本提醒：启动时 + 每天检查一次；有新版就在图标上点个小圆点
+chrome.runtime.onStartup.addListener(() => UPD.check());
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === UPD.ALARM) UPD.check(); });
+chrome.storage.onChanged.addListener((c, area) => {
+  if (area !== 'local') return;
+  if (c[UPD.KEYS.info] || c[UPD.KEYS.skip]) UPD.refreshBadge();
+  if (c[UPD.KEYS.url]) UPD.check(); // 调试：改了检查地址就立即检查一次
+});
+UPD.ensureAlarm();
+UPD.refreshBadge();
 
 // 跨域样式表/图片代理：内容脚本受页面 CORS 限制，后台有 host 权限可以直接取
 function toBase64(buf) {

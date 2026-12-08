@@ -73,3 +73,18 @@ input[type=checkbox] { accent-color: var(--accent); }
 .switch { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-top: 8px; }
 
 .disabled-page .card, .disabled-page #fixBtn { opacity: .5; pointer-events: none; }
+
+/* 新版本提醒 */
+.upd { margin-bottom: 12px; border-color: #5a4a2e; }
+.upd[hidden] { display: none; }
+.upd-title { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.upd-title::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.upd ul { margin: 6px 0 0; padding-left: 19px; font-size: 13px; color: var(--text); }
+.upd-how { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.upd-acts { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+.upd-btn { border: 1px solid var(--line); background: var(--surface-2); color: var(--text); border-radius: 8px; padding: 5px 11px; font-size: 13.5px; text-decoration: none; }
+.upd-btn:hover { border-color: var(--accent); }
+.upd-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.upd-btn.primary:hover { filter: brightness(1.08); }
+.upd-acts .upd-skip { margin: 0 0 0 auto; font-size: 12.5px; }
+.disabled-page .upd { opacity: 1; pointer-events: auto; } /* 内置页面上提示也要能点 */

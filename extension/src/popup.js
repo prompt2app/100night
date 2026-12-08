@@ -134,6 +134,35 @@ async function refreshStatus() {
   render();
 }
 
+// 新版本提醒（界面只有中文，更新说明也优先取中文）
+const EXT_PAGE = /\bEdg\//.test(navigator.userAgent) ? 'edge://extensions' : 'chrome://extensions';
+async function renderUpdate() {
+  const U = DUSK_UPDATE, box = $('updateNotice');
+  const u = await U.getPending().catch(() => null);
+  box.hidden = !u;
+  box.replaceChildren();
+  if (!u) return;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  box.append(el('div', 'upd-title', `新版本 ${u.version} 可用`));
+  const notes = U.notesFor(u, 'zh');
+  if (notes.length) { const ul = el('ul'); notes.forEach((n) => ul.append(el('li', '', n))); box.append(ul); }
+  box.append(el('div', 'upd-how', `下载 zip 解压覆盖原来的文件夹，再到 ${EXT_PAGE} 点「重新加载」，设置都会保留。`));
+  const acts = el('div', 'upd-acts');
+  const link = (href, cls, text) => { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; acts.append(a); };
+  const dl = U.downloadUrl(u, 'zh'), page = U.pickLang(u.page, 'zh');
+  if (dl) link(dl, 'upd-btn primary', '下载新版');
+  if (page) link(page, 'upd-btn', '更新内容');
+  const skip = el('button', 'link upd-skip', '跳过此版本');
+  skip.type = 'button';
+  skip.onclick = () => chrome.storage.local.set({ [U.KEYS.skip]: u.version });
+  acts.append(skip);
+  box.append(acts);
+}
+chrome.storage.onChanged.addListener((c, area) => {
+  if (area === 'local' && (c[DUSK_UPDATE.KEYS.info] || c[DUSK_UPDATE.KEYS.skip])) renderUpdate();
+});
+renderUpdate();
+
 (async () => {
   const r = await chrome.storage.local.get('dusk');
   S = DUSK.withDefaults(r.dusk);
