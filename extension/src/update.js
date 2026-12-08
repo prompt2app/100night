@@ -143,7 +143,7 @@
 
   /** 每天一次的定时检查（已存在就不重建，避免一直往后推） */
   async function ensureAlarm() {
-    if (storeInstall()) return;
+    if (storeInstall() || !chrome.alarms) return;
     const a = await chrome.alarms.get(ALARM);
     if (!a) chrome.alarms.create(ALARM, { delayInMinutes: 24 * 60, periodInMinutes: 24 * 60 });
   }

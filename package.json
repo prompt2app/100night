@@ -6,7 +6,8 @@
     "test": "node test/e2e.mjs",
     "test:unit": "node --test test/update.test.mjs",
     "test:update": "node test/update-e2e.mjs",
-    "build-proxy": "node scripts/build-proxy.mjs extension/lib/darkreader.js extension/lib/darkreader-proxy.js"
+    "build-proxy": "node scripts/build-proxy.mjs extension/lib/darkreader.js extension/lib/darkreader-proxy.js",
+    "zip:store": "node scripts/zip-store.mjs"
   },
   "license": "MIT",
   "type": "commonjs",

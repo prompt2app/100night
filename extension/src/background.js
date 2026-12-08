@@ -9,7 +9,8 @@ chrome.runtime.onInstalled.addListener(async () => {
 
 // 新版本提醒：启动时 + 每天检查一次；有新版就在图标上点个小圆点
 chrome.runtime.onStartup.addListener(() => UPD.check());
-chrome.alarms.onAlarm.addListener((a) => { if (a.name === UPD.ALARM) UPD.check(); });
+// 商店版没有 alarms 权限（商店自动更新，不用每天检查），chrome.alarms 不存在
+chrome.alarms?.onAlarm.addListener((a) => { if (a.name === UPD.ALARM) UPD.check(); });
 chrome.storage.onChanged.addListener((c, area) => {
   if (area !== 'local') return;
   if (c[UPD.KEYS.info] || c[UPD.KEYS.skip]) UPD.refreshBadge();
