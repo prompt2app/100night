@@ -90,9 +90,10 @@ test('pendingUpdate：新版、同版、跳过', () => {
   assert.equal(pendingUpdate(null, undefined, '1.1.0'), null);
 });
 
-function fakeChrome(initial = {}) {
+function fakeChrome(initial = {}, manifest = { version: '1.1.0' }) {
   const store = { ...initial };
   globalThis.chrome = {
+    runtime: { getManifest: () => manifest },
     storage: { local: {
       get: async (k) => Object.fromEntries([].concat(k).filter(x => x in store).map(x => [x, store[x]])),
       set: async (o) => { Object.assign(store, o); }
@@ -157,4 +158,15 @@ test('manifest：只新增了 alarms 权限', async () => {
   const m = JSON.parse(fs.readFileSync(new URL('../extension/manifest.json', import.meta.url), 'utf8'));
   assert.deepEqual(m.permissions, ['storage', 'activeTab', 'alarms']);
   assert.deepEqual(m.host_permissions, ['<all_urls>']); // 已覆盖 https://prompt2app.dev/*，无需新增
+});
+
+test('从应用商店装的（manifest 有 update_url）不检查、不显示小圆点：商店会自动更新', async () => {
+  const badge = {};
+  fakeChrome({ [UPDATE_KEYS.info]: parseLatest(SAMPLE) }, { version: '1.1.0', update_url: 'https://clients2.google.com/service/update2/crx' });
+  chrome.action = { setBadgeText: async (o) => { badge.text = o.text; }, setBadgeBackgroundColor: async () => {} };
+  let called = false;
+  assert.equal(await checkForUpdate(async () => { called = true; return { ok: true, json: async () => SAMPLE }; }), null);
+  assert.equal(called, false);
+  await U.refreshBadge();
+  assert.equal(badge.text, '');
 });
