@@ -15,6 +15,64 @@
 
 > Generated online with **[Prompt2App](https://prompt2app.dev)** — describe the app you want in one sentence and AI builds it.
 
+<!-- guide:start -->
+## How to use
+
+### Dark mode, one click to turn on
+**Follow the system, and dim automatically at the set time.** `Follow system` `By time` `Always on` `Close`
+
+![Dark mode, one click to turn on](docs/guide/100night-popup.png)
+
+Click the 100night icon on the toolbar and choose Follow system, By time, Always on or Off. At the set time, or when the system switches between dark and light, pages that are already open follow immediately, with no refresh.
+
+1. In Chrome, open chrome://extensions (in Edge, open edge://extensions) and turn on "Developer mode" at the top right
+2. Click "Load unpacked" and select the unzipped 100night folder
+3. Click the 100night icon on the toolbar and choose a switching mode
+
+### Four color schemes, your pick
+**Charcoal, Soft, Pure black, Warm gray.** `Charcoal` `Soft` `Pure black` `Warm gray`
+
+![Four color schemes, your pick](docs/guide/100night-presets.png)
+
+Four color schemes for the same web page. The site's brand colors, like a blue header or red buttons, are kept in all four.
+
+1. Open the panel and click the color you want under "Color scheme"
+2. Use whichever you like, and switch any time
+
+### Sites look good too
+**GitHub, Wikipedia, and it looks easy on the eyes.** `Follow rules` `Always dark` `Don't dim`
+
+![Sites look good too](docs/guide/100night-github.png)
+
+![Sites look good too](docs/guide/100night-wikipedia.png)
+
+Small dark gray icons are brightened automatically, while colorful logos and avatars are untouched. If the site is already dark, its own dark theme is used as is, with no extra processing.
+
+1. Open the panel to see the current site
+2. To follow the rules, choose "Follow rules"; to stay dark all the time, choose "Always dark"; to not dim, choose "Don't dim"
+
+### By time and fine-tuning
+**Set a time range, then tweak the brightness.** `By time` `Fine-tune`
+
+![By time and fine-tuning](docs/guide/100night-settings.png)
+
+After choosing "By time", set the start and end times, and it switches automatically at those times. Expand "Fine-tune" to drag the sliders for brightness, contrast, warmth and grayscale, and you can also check "Only for current site".
+
+1. In the panel, choose "By time" and set the start and end times
+2. Expand "Fine-tune" and drag the sliders until it feels comfortable
+3. To apply only to this site, check "Only for" the current site
+
+## More handy features
+
+| Feature | How | Shortcut |
+|---|---|---|
+| Looks off? Switch to simple invert | If a site looks wrong in dark mode, click "Switch to simple invert" in the panel to use a simpler method. | `Switch to simple invert` |
+| Slightly dim images | Photos are dimmed slightly rather than fully inverted, so they look more natural. | `Slightly dim images` |
+| Restore defaults | If the fine-tuned brightness, contrast and other settings get messy, click "Restore defaults" to go back to the original look. | `Restore defaults` |
+| Site already dark, no processing | When checked, if a site has its own dark mode, 100night won't process it again, avoiding messy colors. | `Don't process sites that are already dark` |
+
+<!-- guide:end -->
+
 ## Features
 
 - **Nicer dark colors** — Charcoal / Soft / Pure black / Warm gray presets; brand colors are kept, photos are slightly dimmed, never inverted
