@@ -1,5 +1,5 @@
 <p align="center"><img src="extension/icons/128.png" width="88"></p>
-<h1 align="center">百夜 100night</h1>
+<h1 align="center">100night 百夜</h1>
 <p align="center">好看、好调的网页深色模式浏览器扩展（Chrome / Edge）</p>
 <p align="center">简体中文 · <a href="README.en.md">English</a></p>
 <p align="center"><a href="https://github.com/prompt2app/100night/releases/latest">下载 Download</a> · <a href="https://prompt2app.dev/apps/100night/">介绍页</a></p>

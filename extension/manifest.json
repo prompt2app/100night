@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "百夜 100night",
+  "name": "100night 百夜",
   "version": "0.1.3",
   "description": "好看的网页深色模式：保留网站原色、识别网站自带深色、深灰图标自动提亮、定时切换即时生效。",
   "icons": {
