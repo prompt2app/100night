@@ -13,7 +13,7 @@ const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'test/out'));
 fs.mkdirSync(OUT, { recursive: true });
 
 const LATEST = {
-  slug: '100night', name: '百夜 100night', version: '9.10.0', date: '2026-12-07',
+  slug: '100night', name: '100night 百夜', version: '9.10.0', date: '2026-12-07',
   notes: {
     zh: ['新增：按网站记住亮度和对比度', '修复：部分网站切换标签后闪白', '配色预设加了「墨绿」', '第四条不应显示'],
     en: ['New: per-site brightness', 'Fix: white flash', 'New preset', 'hidden'],

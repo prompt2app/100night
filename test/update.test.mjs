@@ -31,7 +31,7 @@ test('compareVersions：按数字比较，不按字符串', () => {
 });
 
 const SAMPLE = {
-  slug: '100night', name: '百夜 100night', version: '1.2.0', date: '2026-12-07',
+  slug: '100night', name: '100night 百夜', version: '1.2.0', date: '2026-12-07',
   notes: { zh: ['一', '二', '三', '四'], en: ['one', 'two'], ja: ['いち'] },
   page: { zh: 'https://prompt2app.dev/zh/apps/100night', en: 'https://prompt2app.dev/en/apps/100night', ja: 'https://prompt2app.dev/ja/apps/100night' },
   downloads: { extension: 'https://prompt2app.dev/dl/100night-1.2.0.zip' }
