@@ -88,3 +88,7 @@ input[type=checkbox] { accent-color: var(--accent); }
 .upd-btn.primary:hover { filter: brightness(1.08); }
 .upd-acts .upd-skip { margin: 0 0 0 auto; font-size: 12.5px; }
 .disabled-page .upd { opacity: 1; pointer-events: auto; } /* 内置页面上提示也要能点 */
+
+/* 底部版本号 + 反馈问题 */
+.fb { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.fb .link { margin-top: 0; }

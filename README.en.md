@@ -23,6 +23,7 @@
 - **One place for the schedule** — Follow system / By time / Always / Off. Open tabs switch **instantly without reloading**, and re-check after the computer wakes up
 - **Current site first** — Follow rule / Always dark / Never dark for the current site, a one-click fallback to simple inversion, and fine-tuning scoped to one site
 - **Dynamic styles handled** — an MV3-compliant main-world script watches CSS-in-JS changes
+- **Privacy** — No account; settings stay on your computer. Only when you click "Send feedback" at the bottom of the popup and submit does it send what you typed (description, optional contact and screenshot) to prompt2app.cn. The update check only reads a version info file and sends no local data
 
 ## Install
 
