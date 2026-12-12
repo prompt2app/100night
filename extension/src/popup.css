@@ -15,7 +15,7 @@ body {
   width: 340px;
   background: var(--bg);
   color: var(--text);
-  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
   padding: 14px;
   user-select: none;
 }
@@ -66,7 +66,8 @@ input[type=time] { flex: 1; background: var(--surface); color: var(--text); bord
 .adv[open] summary { margin-bottom: 10px; }
 .scope { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .scope b { color: var(--text); font-weight: 500; }
-.slider { display: grid; grid-template-columns: 52px 1fr 34px; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
+.slider { display: grid; grid-template-columns: var(--slider-label, 52px) 1fr 34px; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
+.slider > span { white-space: nowrap; width: max-content; }
 .slider output { text-align: right; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 input[type=range] { width: 100%; accent-color: var(--accent); }
 input[type=checkbox] { accent-color: var(--accent); }

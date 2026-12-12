@@ -1,0 +1,161 @@
+{
+  "lang": {
+    "message": "ja"
+  },
+  "extName": {
+    "message": "100night"
+  },
+  "extDesc": {
+    "message": "見やすいダークモード：サイト本来の色味を保ち、サイト独自のダークテーマを認識し、暗いアイコンを自動で明るくし、時間指定の切り替えも即座に反映。"
+  },
+  "loading": {
+    "message": "読み込み中…"
+  },
+  "siteAuto": {
+    "message": "ルールに従う"
+  },
+  "siteOn": {
+    "message": "常にダーク"
+  },
+  "siteOff": {
+    "message": "ダークにしない"
+  },
+  "fixDefault": {
+    "message": "表示がおかしい？別の方式を試す"
+  },
+  "labelPreset": {
+    "message": "配色"
+  },
+  "labelWhen": {
+    "message": "ダークにするタイミング"
+  },
+  "ruleSystem": {
+    "message": "システム"
+  },
+  "ruleTime": {
+    "message": "時間指定"
+  },
+  "ruleAlways": {
+    "message": "常にオン"
+  },
+  "ruleOff": {
+    "message": "オフ"
+  },
+  "timeTo": {
+    "message": "〜"
+  },
+  "adv": {
+    "message": "詳細調整"
+  },
+  "scopeOnly": {
+    "message": "$1 のみに適用"
+  },
+  "tuneBrightness": {
+    "message": "明るさ"
+  },
+  "tuneContrast": {
+    "message": "コントラスト"
+  },
+  "tuneSepia": {
+    "message": "暖色"
+  },
+  "tuneGrayscale": {
+    "message": "グレースケール"
+  },
+  "dimImages": {
+    "message": "画像を少し暗くする"
+  },
+  "respectNative": {
+    "message": "サイト独自のダークテーマを優先"
+  },
+  "resetTune": {
+    "message": "初期設定に戻す"
+  },
+  "feedback": {
+    "message": "フィードバック"
+  },
+  "presetCharcoal": {
+    "message": "グレー"
+  },
+  "presetSoft": {
+    "message": "ソフト"
+  },
+  "presetBlack": {
+    "message": "ブラック"
+  },
+  "presetWarm": {
+    "message": "ウォーム"
+  },
+  "swatchText": {
+    "message": "Aa 文字"
+  },
+  "hintSystemDark": {
+    "message": "システムは現在ダークです。切り替えるとページもすぐに変わります"
+  },
+  "hintSystemLight": {
+    "message": "システムは現在ライトです。切り替えるとページもすぐに変わります"
+  },
+  "hintSystem": {
+    "message": "システムのライト／ダーク設定に合わせて自動で切り替えます"
+  },
+  "hintTimeIn": {
+    "message": "現在ダークの時間帯です。$1 に元に戻ります"
+  },
+  "hintTimeOut": {
+    "message": "現在ライトの時間帯です。$1 にダークになります"
+  },
+  "hintAlways": {
+    "message": "すべてのページを常にダークにします"
+  },
+  "hintOff": {
+    "message": "一時停止中。「常にダーク」に設定したサイトだけダークになります"
+  },
+  "hostNone": {
+    "message": "このページはダークにできません"
+  },
+  "stateBuiltin": {
+    "message": "ブラウザの内部ページには対応していません"
+  },
+  "stateNotLoaded": {
+    "message": "ページの読み込みが完了していません。再読み込みしてください"
+  },
+  "stateOnFilter": {
+    "message": "ダーク · シンプル反転"
+  },
+  "stateOnDynamic": {
+    "message": "ダーク · スマート配色"
+  },
+  "fixToDynamic": {
+    "message": "スマート配色に戻す"
+  },
+  "fixToFilter": {
+    "message": "表示がおかしい？シンプル反転にする"
+  },
+  "stateNative": {
+    "message": "サイト独自のダークテーマのため、そのままにしています"
+  },
+  "fixForce": {
+    "message": "暗さが足りない？強制的にダークにする"
+  },
+  "stateSiteOff": {
+    "message": "このサイトはダークにしない設定です"
+  },
+  "stateRuleOff": {
+    "message": "ルールにより現在はダークにしません"
+  },
+  "updTitle": {
+    "message": "新しいバージョン $1 があります"
+  },
+  "updHow": {
+    "message": "zip をダウンロードして元のフォルダに上書き展開し、$1 で「再読み込み」をクリックしてください。設定はそのまま残ります。"
+  },
+  "updDownload": {
+    "message": "ダウンロード"
+  },
+  "updNotes": {
+    "message": "更新内容"
+  },
+  "updSkip": {
+    "message": "このバージョンをスキップ"
+  }
+}

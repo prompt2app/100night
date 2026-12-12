@@ -76,7 +76,7 @@
     };
   }
 
-  /** 按语言取值，找不到依次用中文、英文、第一个（界面目前只有中文） */
+  /** 按语言取值，找不到依次用中文、英文、第一个（界面语言见 _locales） */
   function pickLang(map, lang) {
     if (!map || typeof map !== 'object') return undefined;
     return map[lang] ?? map.zh ?? map.en ?? Object.values(map)[0];

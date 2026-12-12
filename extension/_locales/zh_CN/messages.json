@@ -1,0 +1,161 @@
+{
+  "lang": {
+    "message": "zh"
+  },
+  "extName": {
+    "message": "100night 百夜"
+  },
+  "extDesc": {
+    "message": "好看的网页深色模式：保留网站原色、识别网站自带深色、深灰图标自动提亮、定时切换即时生效。"
+  },
+  "loading": {
+    "message": "读取中…"
+  },
+  "siteAuto": {
+    "message": "跟随规则"
+  },
+  "siteOn": {
+    "message": "始终深色"
+  },
+  "siteOff": {
+    "message": "不变暗"
+  },
+  "fixDefault": {
+    "message": "显示不对劲？换一种变暗方式"
+  },
+  "labelPreset": {
+    "message": "配色"
+  },
+  "labelWhen": {
+    "message": "什么时候变暗"
+  },
+  "ruleSystem": {
+    "message": "跟随系统"
+  },
+  "ruleTime": {
+    "message": "按时间"
+  },
+  "ruleAlways": {
+    "message": "一直开"
+  },
+  "ruleOff": {
+    "message": "关闭"
+  },
+  "timeTo": {
+    "message": "到"
+  },
+  "adv": {
+    "message": "细调"
+  },
+  "scopeOnly": {
+    "message": "只用于 $1"
+  },
+  "tuneBrightness": {
+    "message": "亮度"
+  },
+  "tuneContrast": {
+    "message": "对比度"
+  },
+  "tuneSepia": {
+    "message": "暖色"
+  },
+  "tuneGrayscale": {
+    "message": "灰度"
+  },
+  "dimImages": {
+    "message": "图片稍微调暗"
+  },
+  "respectNative": {
+    "message": "网站自带深色时不处理"
+  },
+  "resetTune": {
+    "message": "恢复默认"
+  },
+  "feedback": {
+    "message": "反馈问题"
+  },
+  "presetCharcoal": {
+    "message": "炭灰"
+  },
+  "presetSoft": {
+    "message": "柔和"
+  },
+  "presetBlack": {
+    "message": "纯黑"
+  },
+  "presetWarm": {
+    "message": "暖灰"
+  },
+  "swatchText": {
+    "message": "Aa 文字"
+  },
+  "hintSystemDark": {
+    "message": "系统现在是深色，切换后网页立刻跟着变"
+  },
+  "hintSystemLight": {
+    "message": "系统现在是浅色，切换后网页立刻跟着变"
+  },
+  "hintSystem": {
+    "message": "跟着系统的深浅色自动切换"
+  },
+  "hintTimeIn": {
+    "message": "现在在深色时段，$1 恢复"
+  },
+  "hintTimeOut": {
+    "message": "现在是浅色时段，$1 开始变暗"
+  },
+  "hintAlways": {
+    "message": "所有网页一直保持深色"
+  },
+  "hintOff": {
+    "message": "暂停，只有设为“始终深色”的网站会变暗"
+  },
+  "hostNone": {
+    "message": "这个页面不能变暗"
+  },
+  "stateBuiltin": {
+    "message": "浏览器内置页面不支持"
+  },
+  "stateNotLoaded": {
+    "message": "页面还没加载完，刷新一下再试"
+  },
+  "stateOnFilter": {
+    "message": "已变暗 · 简单反色"
+  },
+  "stateOnDynamic": {
+    "message": "已变暗 · 智能配色"
+  },
+  "fixToDynamic": {
+    "message": "换回智能配色"
+  },
+  "fixToFilter": {
+    "message": "显示不对劲？换成简单反色"
+  },
+  "stateNative": {
+    "message": "网站自带深色，保持原样"
+  },
+  "fixForce": {
+    "message": "其实不够暗？强制变暗"
+  },
+  "stateSiteOff": {
+    "message": "这个网站设为不变暗"
+  },
+  "stateRuleOff": {
+    "message": "按规则现在不变暗"
+  },
+  "updTitle": {
+    "message": "新版本 $1 可用"
+  },
+  "updHow": {
+    "message": "下载 zip 解压覆盖原来的文件夹，再到 $1 点「重新加载」，设置都会保留。"
+  },
+  "updDownload": {
+    "message": "下载新版"
+  },
+  "updNotes": {
+    "message": "更新内容"
+  },
+  "updSkip": {
+    "message": "跳过此版本"
+  }
+}

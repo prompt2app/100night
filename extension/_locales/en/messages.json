@@ -1,0 +1,161 @@
+{
+  "lang": {
+    "message": "en"
+  },
+  "extName": {
+    "message": "100night"
+  },
+  "extDesc": {
+    "message": "Good-looking dark mode for every site: keeps each site's colors, respects built-in dark themes, brightens dark icons, and switches on schedule instantly."
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "siteAuto": {
+    "message": "Follow rule"
+  },
+  "siteOn": {
+    "message": "Always dark"
+  },
+  "siteOff": {
+    "message": "Never dark"
+  },
+  "fixDefault": {
+    "message": "Looks wrong? Try another dark method"
+  },
+  "labelPreset": {
+    "message": "Colors"
+  },
+  "labelWhen": {
+    "message": "When to go dark"
+  },
+  "ruleSystem": {
+    "message": "System"
+  },
+  "ruleTime": {
+    "message": "Schedule"
+  },
+  "ruleAlways": {
+    "message": "Always"
+  },
+  "ruleOff": {
+    "message": "Off"
+  },
+  "timeTo": {
+    "message": "to"
+  },
+  "adv": {
+    "message": "Fine-tune"
+  },
+  "scopeOnly": {
+    "message": "Only for $1"
+  },
+  "tuneBrightness": {
+    "message": "Brightness"
+  },
+  "tuneContrast": {
+    "message": "Contrast"
+  },
+  "tuneSepia": {
+    "message": "Warmth"
+  },
+  "tuneGrayscale": {
+    "message": "Grayscale"
+  },
+  "dimImages": {
+    "message": "Dim images slightly"
+  },
+  "respectNative": {
+    "message": "Leave sites with their own dark theme alone"
+  },
+  "resetTune": {
+    "message": "Reset to default"
+  },
+  "feedback": {
+    "message": "Feedback"
+  },
+  "presetCharcoal": {
+    "message": "Charcoal"
+  },
+  "presetSoft": {
+    "message": "Soft"
+  },
+  "presetBlack": {
+    "message": "Black"
+  },
+  "presetWarm": {
+    "message": "Warm"
+  },
+  "swatchText": {
+    "message": "Aa Text"
+  },
+  "hintSystemDark": {
+    "message": "System is dark now; pages follow instantly when it changes"
+  },
+  "hintSystemLight": {
+    "message": "System is light now; pages follow instantly when it changes"
+  },
+  "hintSystem": {
+    "message": "Switches automatically with your system's light/dark setting"
+  },
+  "hintTimeIn": {
+    "message": "Dark hours now; back to normal at $1"
+  },
+  "hintTimeOut": {
+    "message": "Light hours now; goes dark at $1"
+  },
+  "hintAlways": {
+    "message": "All pages stay dark"
+  },
+  "hintOff": {
+    "message": "Paused; only sites set to \"Always dark\" go dark"
+  },
+  "hostNone": {
+    "message": "This page can't be darkened"
+  },
+  "stateBuiltin": {
+    "message": "Built-in browser pages aren't supported"
+  },
+  "stateNotLoaded": {
+    "message": "Page hasn't finished loading; reload and try again"
+  },
+  "stateOnFilter": {
+    "message": "Dark · Simple invert"
+  },
+  "stateOnDynamic": {
+    "message": "Dark · Smart colors"
+  },
+  "fixToDynamic": {
+    "message": "Switch back to smart colors"
+  },
+  "fixToFilter": {
+    "message": "Looks wrong? Use simple invert"
+  },
+  "stateNative": {
+    "message": "Site has its own dark theme; left as is"
+  },
+  "fixForce": {
+    "message": "Not dark enough? Force dark"
+  },
+  "stateSiteOff": {
+    "message": "This site is set to never go dark"
+  },
+  "stateRuleOff": {
+    "message": "Not dark right now, per your rule"
+  },
+  "updTitle": {
+    "message": "Version $1 is available"
+  },
+  "updHow": {
+    "message": "Download the zip, unzip it over the old folder, then click \"Reload\" in $1. Your settings are kept."
+  },
+  "updDownload": {
+    "message": "Download"
+  },
+  "updNotes": {
+    "message": "What's new"
+  },
+  "updSkip": {
+    "message": "Skip this version"
+  }
+}

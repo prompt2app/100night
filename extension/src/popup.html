@@ -6,7 +6,7 @@
 </head>
 <body>
   <header>
-    <div class="brand"><span class="logo"></span>100night 百夜</div>
+    <div class="brand"><span class="logo"></span><span data-i18n="extName">100night 百夜</span></div>
     <span class="rule-pill" id="rulePill"></span>
   </header>
 
@@ -16,51 +16,51 @@
     <div class="site-head">
       <div>
         <div class="host" id="host">—</div>
-        <div class="state" id="state"><span class="dot"></span><span id="stateText">读取中…</span></div>
+        <div class="state" id="state"><span class="dot"></span><span id="stateText" data-i18n="loading">读取中…</span></div>
       </div>
     </div>
     <div class="seg" id="siteMode">
-      <button data-v="auto">跟随规则</button>
-      <button data-v="on">始终深色</button>
-      <button data-v="off">不变暗</button>
+      <button data-v="auto" data-i18n="siteAuto">跟随规则</button>
+      <button data-v="on" data-i18n="siteOn">始终深色</button>
+      <button data-v="off" data-i18n="siteOff">不变暗</button>
     </div>
-    <button class="link" id="fixBtn">显示不对劲？换一种变暗方式</button>
+    <button class="link" id="fixBtn" data-i18n="fixDefault">显示不对劲？换一种变暗方式</button>
   </section>
 
   <section class="block">
-    <div class="label">配色</div>
+    <div class="label" data-i18n="labelPreset">配色</div>
     <div class="presets" id="presets"></div>
   </section>
 
   <section class="block">
-    <div class="label">什么时候变暗</div>
+    <div class="label" data-i18n="labelWhen">什么时候变暗</div>
     <div class="seg" id="rule">
-      <button data-v="system">跟随系统</button>
-      <button data-v="time">按时间</button>
-      <button data-v="always">一直开</button>
-      <button data-v="off">关闭</button>
+      <button data-v="system" data-i18n="ruleSystem">跟随系统</button>
+      <button data-v="time" data-i18n="ruleTime">按时间</button>
+      <button data-v="always" data-i18n="ruleAlways">一直开</button>
+      <button data-v="off" data-i18n="ruleOff">关闭</button>
     </div>
     <div class="time-row" id="timeRow">
-      <input type="time" id="from"> <span>到</span> <input type="time" id="to">
+      <input type="time" id="from"> <span data-i18n="timeTo">到</span> <input type="time" id="to">
     </div>
     <div class="hint" id="ruleHint"></div>
   </section>
 
   <details class="block adv" id="adv">
-    <summary>细调</summary>
-    <label class="scope"><input type="checkbox" id="scopeSite"> 只用于 <b id="scopeHost"></b></label>
-    <div class="slider"><span>亮度</span><input type="range" id="brightness" min="-40" max="40"><output></output></div>
-    <div class="slider"><span>对比度</span><input type="range" id="contrast" min="-40" max="40"><output></output></div>
-    <div class="slider"><span>暖色</span><input type="range" id="sepia" min="0" max="60"><output></output></div>
-    <div class="slider"><span>灰度</span><input type="range" id="grayscale" min="0" max="100"><output></output></div>
-    <label class="switch"><input type="checkbox" id="dimImages"><span>图片稍微调暗</span></label>
-    <label class="switch"><input type="checkbox" id="respectNative"><span>网站自带深色时不处理</span></label>
-    <button class="link" id="resetTune">恢复默认</button>
+    <summary data-i18n="adv">细调</summary>
+    <label class="scope"><input type="checkbox" id="scopeSite"> <span id="scopeText">只用于 <b id="scopeHost"></b></span></label>
+    <div class="slider"><span data-i18n="tuneBrightness">亮度</span><input type="range" id="brightness" min="-40" max="40"><output></output></div>
+    <div class="slider"><span data-i18n="tuneContrast">对比度</span><input type="range" id="contrast" min="-40" max="40"><output></output></div>
+    <div class="slider"><span data-i18n="tuneSepia">暖色</span><input type="range" id="sepia" min="0" max="60"><output></output></div>
+    <div class="slider"><span data-i18n="tuneGrayscale">灰度</span><input type="range" id="grayscale" min="0" max="100"><output></output></div>
+    <label class="switch"><input type="checkbox" id="dimImages"><span data-i18n="dimImages">图片稍微调暗</span></label>
+    <label class="switch"><input type="checkbox" id="respectNative"><span data-i18n="respectNative">网站自带深色时不处理</span></label>
+    <button class="link" id="resetTune" data-i18n="resetTune">恢复默认</button>
   </details>
 
   <footer class="fb">
     <span id="ver"></span>
-    <button class="link" id="feedbackBtn" type="button">反馈问题</button>
+    <button class="link" id="feedbackBtn" type="button" data-i18n="feedback">反馈问题</button>
   </footer>
 
   <script src="shared.js"></script>

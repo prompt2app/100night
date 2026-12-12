@@ -1,10 +1,11 @@
 // 共享：默认设置、配色预设、"现在该不该变暗"的判断。content / popup / background 都会加载。
 (function (g) {
+  // 配色名在 _locales 里（presetCharcoal 等）
   const PRESETS = {
-    charcoal: { name: '炭灰', bg: '#1e1f22', text: '#e4e4e4', brightness: 100, contrast: 100, sepia: 0 },
-    soft:     { name: '柔和', bg: '#2a2c30', text: '#d9d9d9', brightness: 100, contrast: 92,  sepia: 0 },
-    black:    { name: '纯黑', bg: '#000000', text: '#e8e8e8', brightness: 100, contrast: 105, sepia: 0 },
-    warm:     { name: '暖灰', bg: '#24221f', text: '#e6dfd3', brightness: 100, contrast: 96,  sepia: 8 },
+    charcoal: { bg: '#1e1f22', text: '#e4e4e4', brightness: 100, contrast: 100, sepia: 0 },
+    soft:     { bg: '#2a2c30', text: '#d9d9d9', brightness: 100, contrast: 92,  sepia: 0 },
+    black:    { bg: '#000000', text: '#e8e8e8', brightness: 100, contrast: 105, sepia: 0 },
+    warm:     { bg: '#24221f', text: '#e6dfd3', brightness: 100, contrast: 96,  sepia: 8 },
   };
 
   const DEFAULTS = {
@@ -83,7 +84,6 @@
     };
   }
 
-  const RULE_LABEL = { system: '跟随系统', time: '按时间', always: '一直开', off: '关闭' };
 
-  g.DUSK = { PRESETS, DEFAULTS, RULE_LABEL, withDefaults, inTimeRange, msToNextBoundary, ruleActive, siteOf, themeFor };
+  g.DUSK = { PRESETS, DEFAULTS, withDefaults, inTimeRange, msToNextBoundary, ruleActive, siteOf, themeFor };
 })(globalThis);
