@@ -1,6 +1,6 @@
 {
   "name": "100night",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "100night 百夜 — 好看、好调的网页深色模式浏览器扩展",
   "scripts": {
     "test": "node test/e2e.mjs",
