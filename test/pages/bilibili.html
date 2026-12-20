@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body { background:white; font:16px sans-serif; --text1:#18191c; --text3:#9499a0 }
+#app.app_wrap--v2 .cc-header,#app.app_wrap--v2 .cc-nav-wrp { background:linear-gradient(261.11deg,#e4f0ff 0%,#f9fcff 100%)var(--cc-scroll-x,0px)0/100vw 100vh no-repeat; padding:18px }
+.cc-nav-wrp { float:left; height:300px; margin-right:24px }
+</style>
+<div id="app" class="app_wrap--v2"><div class="cc-header">创作中心</div><div class="cc-nav-wrp">图文管理</div></div>
+<p>评论</p>
+<bili-comments-header-renderer></bili-comments-header-renderer>
+<bili-comment-replies-renderer></bili-comment-replies-renderer>
+<script>
+const header = document.querySelector('bili-comments-header-renderer').attachShadow({mode:'open'});
+header.innerHTML = `<style>#sort-actions bili-text-button{--_label-text-color:var(--text3)}#sort-actions.hot bili-text-button:first-child,#sort-actions.time bili-text-button:last-child{--_label-text-color:var(--text1)}</style><div id="sort-actions" class="hot"><bili-text-button>最热</bili-text-button><bili-text-button>最新</bili-text-button></div>`;
+const replies = document.querySelector('bili-comment-replies-renderer').attachShadow({mode:'open'});
+replies.innerHTML = `<style>#view-more{color:var(--text3)}</style><p id="view-more">共 5 条回复，<bili-text-button>点击查看</bili-text-button></p>`;
+for (const root of [header,replies]) for (const el of root.querySelectorAll('bili-text-button')) {
+  el.attachShadow({mode:'open'}).innerHTML = `<style>.button{background:transparent;border:none;color:var(--_label-text-color);font:inherit;position:relative;z-index:0}.button::before{background-color:var(--_container-color);content:"";inset:0;position:absolute}</style><button class="button"><slot></slot></button>`;
+}
+// B 站的 Lit 组件优先用构造样式表，而非 style 标签。
+for (const root of [header,replies,...[header,replies].flatMap(r => Array.from(r.querySelectorAll('bili-text-button'), el => el.shadowRoot))]) {
+  const style = root.querySelector('style:not(.darkreader)');
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(style.textContent);
+  style.remove();
+  root.adoptedStyleSheets = [sheet];
+}
+header.querySelector('bili-text-button:last-child').onclick = () => header.getElementById('sort-actions').className='time';
+</script>

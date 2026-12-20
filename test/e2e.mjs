@@ -65,6 +65,27 @@ await wait(800);
 const dynBg = await p.evaluate(() => getComputedStyle(document.getElementById('dyn')).backgroundColor);
 ok(!/255, 255, 255/.test(dynBg), 'JS 动态插入的样式也变暗（' + dynBg + '）');
 
+// B 站：拦截请求，只加载本地复现页。
+const bili = await ctx.newPage();
+await bili.route('https://*.bilibili.com/**', route => route.fulfill({ path: path.join(PAGES, 'bilibili.html') }));
+await bili.goto('https://www.bilibili.com/video/test');
+await wait(800);
+const colors = () => bili.locator('button').evaluateAll(nodes => nodes.map(n => getComputedStyle(n).color));
+const overlays = await bili.locator('button').evaluateAll(nodes => nodes.map(n => getComputedStyle(n, '::before').backgroundColor));
+ok(overlays.length === 3 && overlays.every(c => c === 'rgba(0, 0, 0, 0)'), 'B站按钮没有不透明遮罩：' + overlays);
+const hot = await colors();
+await bili.locator('button').nth(1).click();
+await bili.mouse.move(0, 0);
+const latest = await colors();
+ok([...hot, ...latest].every(c => +c.match(/\d+/g)[1] >= 150) && hot[0] !== hot[1] && hot[0] === latest[1], 'B站评论排序和展开文字可读，选中色随切换变化：' + latest);
+await bili.screenshot({ path: path.join(OUT, 'bili-comments.png') });
+await bili.goto('https://member.bilibili.com/platform/upload-manager/opus');
+await wait(800);
+const bars = await bili.locator('.cc-header,.cc-nav-wrp').evaluateAll(nodes => nodes.map(n => getComputedStyle(n).background));
+ok(bars.length === 2 && bars.every(bg => !bg.includes('gradient') && /^rgb\([0-9]{1,2},/.test(bg)), 'B站创作中心顶栏和侧栏使用深色实底：' + bars);
+await bili.screenshot({ path: path.join(OUT, 'bili-member.png') });
+await bili.close();
+
 // 2. 换配色，不刷新立即生效
 for (const k of ['soft', 'black', 'warm']) {
   await setS({ preset: k }); await wait(500);
