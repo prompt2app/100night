@@ -135,6 +135,7 @@ function render() {
     st.classList.add('native');
     txt.textContent = msg('stateNative');
     fix.textContent = msg('fixForce');
+    if (status.inverted) fix.style.display = 'none'; // 网站整页反色，强制变暗会反回白色
   } else {
     txt.textContent = msg(status.reason === 'site-off' ? 'stateSiteOff' : 'stateRuleOff');
     fix.style.display = 'none';

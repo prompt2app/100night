@@ -19,6 +19,7 @@
   let filterStyle = null;
   let flashStyle = null;
   let lastSamples = null;
+  let inverted = false; // 网站自己给整页加了反色滤镜
 
   function topHost() {
     try { return window.top.location.hostname || location.hostname || 'local-file'; } catch (_) {}
@@ -96,6 +97,32 @@
     return darkCount >= Math.ceil(samples.length / 2) ? 'dark' : 'light';
   }
 
+  // 有的网站（如 Gitee）自带深色是给 html/body 整页加 filter:invert()，背景色读出来仍是白的。
+  // 这种页面再变暗一次会被反回白色，所以实时读滤镜判断，不进缓存（网站自己能随时切换深浅）。
+  function invertOf(el) {
+    const m = el && getComputedStyle(el).filter.match(/invert\(([\d.]+)(%?)\)/);
+    return !!m && (m[2] ? m[1] / 100 : +m[1]) > 0.5;
+  }
+  function siteInverted() {
+    if (filterStyle) filterStyle.disabled = true; // 排除我们自己的简单反色
+    const v = invertOf(document.documentElement) !== invertOf(document.body);
+    if (filterStyle) filterStyle.disabled = false;
+    return v;
+  }
+  function checkInverted() { if (ready && siteInverted() !== inverted) evaluate(); }
+  function watchInverted() {
+    const mo = new MutationObserver(checkInverted);
+    const opts = { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'data-color-mode', 'theme'] };
+    mo.observe(document.documentElement, opts);
+    const onBody = () => { if (document.body) mo.observe(document.body, opts); checkInverted(); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onBody, { once: true });
+    else onBody();
+    window.addEventListener('load', checkInverted, { once: true });
+    // 加载期间每帧看一次：样式表一生效就能在绘制前撤掉，不会闪白
+    const tick = () => { checkInverted(); if (document.readyState !== 'complete') requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+
   function nativeKey() { return host + '|' + (media.matches ? 'd' : 'l'); }
 
   function knownNative() {
@@ -111,6 +138,7 @@
     showAntiFlash();
     const run = () => {
       hideAntiFlash(); // 同步移除后立即测量，中间不会重绘
+      if (siteInverted()) { detecting = false; evaluate(); return; }
       detectedThisPage = measureNative();
       detecting = false;
       if (isTop) {
@@ -177,9 +205,13 @@
 
   function evaluate() {
     if (!ready) return;
+    inverted = siteInverted();
     const site = DUSK.siteOf(settings, host);
     const want = site.mode === 'on' || (site.mode === 'auto' && DUSK.ruleActive(settings, media.matches));
     if (!want) { hideAntiFlash(); apply(null, site.mode === 'off' ? 'site-off' : 'rule'); scheduleTimer(); return; }
+
+    // 网站已经整页反色成深色：「始终深色」也不能再处理，否则会反回白色
+    if (inverted) { hideAntiFlash(); apply(null, 'native'); scheduleTimer(); return; }
 
     if (site.mode !== 'on' && settings.respectNative) {
       const n = knownNative();
@@ -216,13 +248,13 @@
   chrome.runtime.onMessage.addListener((msg, _s, sendResponse) => {
     if (!isTop || !msg) return;
     if (msg.type === 'dusk-status') {
-      sendResponse({ host, ...status, native: knownNative(), systemDark: media.matches, samples: lastSamples });
+      sendResponse({ host, ...status, native: inverted ? 'dark' : knownNative(), inverted, systemDark: media.matches, samples: lastSamples });
     } else if (msg.type === 'dusk-redetect') {
       // 先关掉效果再重新量一次
       appliedKey = null; disableAll(); detectedThisPage = null;
       delete nativeMap[nativeKey()];
       chrome.storage.local.set({ duskNative: nativeMap });
-      requestAnimationFrame(() => { detectedThisPage = measureNative(); nativeMap[nativeKey()] = { v: detectedThisPage, t: Date.now() }; chrome.storage.local.set({ duskNative: nativeMap }); evaluate(); sendResponse({ native: detectedThisPage }); });
+      requestAnimationFrame(() => { if (siteInverted()) { evaluate(); sendResponse({ native: 'dark' }); return; } detectedThisPage = measureNative(); nativeMap[nativeKey()] = { v: detectedThisPage, t: Date.now() }; chrome.storage.local.set({ duskNative: nativeMap }); evaluate(); sendResponse({ native: detectedThisPage }); });
       return true;
     }
   });
@@ -233,5 +265,6 @@
     nativeMap = r.duskNative || {};
     ready = true;
     evaluate();
+    watchInverted();
   });
 })();

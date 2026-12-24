@@ -123,6 +123,23 @@ await p3.emulateMedia({ colorScheme: 'dark' });
 await p3.goto(URLS.auto); await wait(800);
 ok(!(await hasDR(p3)), '支持系统深色的网站：用网站自己的深色');
 
+// 6b. 网站用整页反色滤镜做深色（Gitee）：不能再变暗一次；旧版本误存的「浅色」缓存也不能影响
+await sw.evaluate(() => chrome.storage.local.set({ duskNative: { 'invertsite.test|d': { v: 'light', t: Date.now() } } }));
+const p4 = await ctx.newPage();
+await p4.emulateMedia({ colorScheme: 'dark' });
+await p4.goto('http://invertsite.test/invert-dark.html'); await wait(800);
+ok(!(await hasDR(p4)), '整页反色的网站：跟随规则时不重复变暗');
+await setS({ sites: { 'invertsite.test': { mode: 'on' } } }); await wait(400);
+ok(!(await hasDR(p4)), '整页反色的网站：始终深色时不会反回白色');
+await p4.evaluate(() => { document.documentElement.className = 'override'; }); await wait(600);
+ok((await hasDR(p4)) && (await bodyLum(p4)) < 0.2, '网站自己切到浅色：立即接手变暗');
+await p4.evaluate(() => { document.documentElement.className = 'override dark'; }); await wait(600);
+ok(!(await hasDR(p4)), '网站自己切回深色：立即停手');
+await setS({ sites: { 'invertsite.test': { mode: 'on', engine: 'filter' } } });
+await p4.evaluate(() => { document.documentElement.className = 'override'; }); await wait(600);
+ok(await p4.evaluate(() => !!document.getElementById('dusk-filter')), '简单反色：不会把自己的滤镜当成网站的');
+await p4.close();
+
 // 7. 单站设置：这个网站不变暗
 await setS({ rule: 'always', sites: { 'news.test': { mode: 'off' } } }); await wait(400);
 ok((await bodyLum(p)) > 0.9, '单站设为不变暗：生效');
